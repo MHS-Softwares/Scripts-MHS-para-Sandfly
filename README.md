@@ -28,6 +28,7 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 | `aquamail-mhs.zip` | AquaMail | Cada e-mail da lista é lido de forma curta (quem enviou, assunto, hora, anexos); o menu Ações seleciona, exclui, arquiva e responde, e o foco fica na mensagem selecionada. |
 | `gravar-e-compartilhar-mhs.zip` | Todos os apps | Um comando grava áudio em estéreo e, ao ser usado de novo, para e abre o compartilhamento com a gravação. |
 | `descrever-com-ia-mhs.zip` | Todos os apps | Comandos que mandam o item em foco, ou a tela inteira, ao Be My Eyes ou ao Seeing AI, que descrevem a imagem. |
+| `sbk-sem-exploracao-mhs.zip` | Soft Braille Keyboard | Desliga a exploração por toque enquanto o teclado braille está na tela, para ele receber os toques, e liga de novo quando ele some, sem o teclado precisar de serviço de acessibilidade. |
 
 ## O que cada script faz
 
@@ -115,6 +116,13 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 - A imagem vai direto ao app escolhido, sem lista de compartilhamento no meio. No item em foco, ela é recortada só nele.
 - Vibra ao começar. Se o app não estiver instalado, abre a página dele na loja. No Be My Eyes, o comando da tela inteira volta em vez de descrever.
 
+### Soft Braille Keyboard (MHS), para o Soft Braille Keyboard
+
+- Enquanto o teclado está na tela, a exploração por toque fica desligada, e o teclado recebe os toques como se não houvesse leitor de telas. Quando o teclado some, ela liga de novo. O SandFly continua falando.
+- Usa o comando **Ligar ou desligar a exploração por toque** do próprio SandFly, então o teclado não precisa do serviço de acessibilidade dele. Isso importa para quem usa apps que recusam serviços de acessibilidade ligados.
+- Não fala nada ao ligar e desligar, a não ser que a opção **Falar quando a exploração por toque for desligada e ligada** esteja ligada. Enquanto a exploração está desligada, o script confere de novo a cada instante se o teclado ainda está na tela, e se a tela apagar nesse meio tempo ele lembra e religa quando o teclado fechar.
+- A configuração **Teclados, pelo nome do pacote** vem com `com.dalton.braillekeyboard` e aceita outros teclados, separados por vírgula.
+
 ## Observações
 
 - **WhatsApp, gestos de dois dedos:** para o SandFly entregar o deslize de dois dedos ao script, ligue **Tratar no SandFly os deslizes com dois dedos** nas configurações de Gestos (Android 11 ou mais novo).
@@ -128,6 +136,7 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 - **Gravar e compartilhar:** o SandFly precisa da permissão de **Microfone** do Android (Configurações do Android > Apps > SandFly > Permissões). O script pede a permissão **Java**, reservada a scripts de confiança, porque usa o gravador e o compartilhamento do Android. Depois de instalar, atribua o comando **Gravar áudio e compartilhar** a um gesto em **Comandos** > **Scripts**.
 - **Descrever com IA:** atribua os quatro comandos a gestos em **Comandos** > **Scripts**. O script pede as permissões **Java** e **Tela**, porque tira uma foto da tela e a envia ao outro app. A imagem é guardada na pasta temporária do SandFly e sai do celular só para o app que você escolheu. Telas protegidas, como as de alguns bancos, saem pretas. É preciso ter o Be My Eyes ou o Seeing AI instalado. O script 1.2 funciona no SandFly de antes e de depois de dezembro de 2026, quando o Aaron Hewitt renomeou os pacotes do SandFly: sem esta versão, quem atualizou o SandFly recebe "ClassNotFoundException".
 - **AquaMail:** não pede a permissão Java. Foi feito e testado com o AquaMail em português do Brasil; os textos em inglês dos menus são palpites. Para o controle de leitura ir para Ações ao abrir um e-mail, o script usa o comando do próprio SandFly que seleciona esse controle (dá para desligar na opção **Selecionar o controle de leitura Ações quando uma mensagem abre**). Excluir pode pedir confirmação no app; ela fica por sua conta.
+- **Soft Braille Keyboard:** o script vale para todos os apps e pede as permissões **Eventos** e **Sistema**, reservadas a scripts de confiança, porque precisa saber quando o teclado aparece e some e rodar o comando do SandFly. O SandFly não deixa um script ler se a exploração por toque está ligada, então o script parte do princípio de que ela está ligada quando o teclado aparece. Se ela ficar desligada por engano, use o comando **Ligar ou desligar a exploração por toque** do SandFly com uma tecla ou com o botão de volume.
 - **Conversão para MP3:** o Android não tem codificador de MP3, então a gravação é em M4A (AAC). Para MP3, converta no computador.
 
 ## Novidades por versão
@@ -144,6 +153,7 @@ O que mudou em cada versão fica aqui, e não na descrição dos scripts.
 - **AquaMail:** 1.2.0 Responder como nova e controle de leitura Ações ao abrir o e-mail. 1.1.0 a caixa de selecionar deixa de ser um item separado, o e-mail aberto ganha menu Ações e o menu passa a responder mais rápido. 1.0.0 primeira versão.
 - **Gravar e compartilhar:** 1.3 vibra direto pelo Android e só fala "Gravando em estéreo" se a opção estiver ligada. 1.2 avisa quando falta a permissão do microfone. 1.0 primeira versão.
 - **Descrever com IA:** 1.2 funciona no SandFly de pacotes renomeados (dezembro de 2026) e no antigo. 1.1 funciona com o item em foco e com a tela inteira, no Be My Eyes e no Seeing AI. 1.0 primeira versão.
+- **Soft Braille Keyboard:** 1.0.0 primeira versão: a exploração por toque desliga enquanto o teclado está na tela e liga quando ele some.
 
 ## Créditos e licença
 
