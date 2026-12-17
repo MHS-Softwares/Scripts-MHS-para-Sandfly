@@ -173,7 +173,7 @@ O que mudou em cada versão fica aqui, e não na descrição dos scripts.
 - **AquaMail:** 1.2.0 Responder como nova e controle de leitura Ações ao abrir o e-mail. 1.1.0 a caixa de selecionar deixa de ser um item separado, o e-mail aberto ganha menu Ações e o menu passa a responder mais rápido. 1.0.0 primeira versão.
 - **Gravar e compartilhar:** 1.3 vibra direto pelo Android e só fala "Gravando em estéreo" se a opção estiver ligada. 1.2 avisa quando falta a permissão do microfone. 1.0 primeira versão.
 - **Descrever com IA:** 1.2 funciona no SandFly de pacotes renomeados (dezembro de 2026) e no antigo. 1.1 funciona com o item em foco e com a tela inteira, no Be My Eyes e no Seeing AI. 1.0 primeira versão.
-- **Soft Braille Keyboard:** 1.0.0 primeira versão: a exploração por toque desliga enquanto o teclado está na tela e liga quando ele some.
+- **Soft Braille Keyboard:** 1.0.1 a exploração por toque deixava de ligar de vez em quando ao fechar o teclado (o comando rodava duas vezes seguidas e o segundo desfazia o primeiro); agora uma checagem não começa enquanto outra espera, o script confere pela fala do SandFly se a exploração ficou como devia e liga de novo se não ficou. 1.0.0 primeira versão: a exploração por toque desliga enquanto o teclado está na tela e liga quando ele some.
 
 ## Créditos e licença
 
