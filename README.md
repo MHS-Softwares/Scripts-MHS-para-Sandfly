@@ -30,6 +30,7 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 | `gravar-e-compartilhar-mhs.zip` | Todos os apps | Um comando grava áudio em estéreo e, ao ser usado de novo, para e abre o compartilhamento com a gravação. |
 | `descrever-com-ia-mhs.zip` | Todos os apps | Comandos que mandam o item em foco, ou a tela inteira, ao Be My Eyes ou ao Seeing AI, que descrevem a imagem. |
 | `sbk-sem-exploracao-mhs.zip` | Soft Braille Keyboard | Desliga a exploração por toque enquanto o teclado braille está na tela, para ele receber os toques, e liga de novo quando ele some, sem o teclado precisar de serviço de acessibilidade. |
+| `traduzir-texto-mhs.zip` | Todos os apps | Traduz o texto do campo de edição em que você está escrevendo, ou só a parte selecionada, com o Gemini ou o Google Cloud Translation e a sua própria chave de API, separado da tradução do SandFly. |
 
 ## O que cada script faz
 
@@ -139,6 +140,14 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 - Não fala nada ao ligar e desligar, a não ser que a opção **Falar quando a exploração por toque for desligada e ligada** esteja ligada. Enquanto a exploração está desligada, o script confere de novo a cada instante se o teclado ainda está na tela, e se a tela apagar nesse meio tempo ele lembra e religa quando o teclado fechar.
 - A configuração **Teclados, pelo nome do pacote** vem com `com.dalton.braillekeyboard` e aceita outros teclados, separados por vírgula.
 
+### Traduzir texto do campo (MHS), para todos os apps
+
+- O comando **Traduzir texto do campo** troca o texto do campo de edição pela tradução, feita por um serviço seu: o **Gemini** ou o **Google Cloud Translation**, com a sua própria chave de API. É separado da tradução do SandFly, que pode continuar traduzindo no aparelho. Se houver texto selecionado, só a seleção é traduzida.
+- O script mostra a lista de idiomas, com os últimos usados no topo, ou usa sempre o idioma que você fixar em **Traduzir para** nas configurações. O idioma do texto é detectado pelo serviço.
+- O SandFly lê a tradução ao terminar. O comando **Desfazer a tradução do texto do campo** devolve o texto de antes, se você não tiver mexido nele depois. Se o texto mudar enquanto a tradução vem, ela não é colocada no campo.
+- Atribua os comandos a gestos em **Comandos** > **Scripts**. Não funciona em campos de senha nem com mais de 5.000 caracteres (selecione um trecho).
+- Nas configurações: **Serviço de tradução**, **Chave de API do Gemini**, **Modelo do Gemini** (uma lista; o comando **Atualizar a lista de modelos do Gemini** busca os modelos da sua conta) e **Chave de API do Google Cloud Translation**. Se o Google recusar o modelo escolhido e indicar outro, o script tenta o indicado e passa a usá-lo.
+
 ## Observações
 
 - **WhatsApp, gestos de dois dedos:** para o SandFly entregar o deslize de dois dedos ao script, ligue **Tratar no SandFly os deslizes com dois dedos** nas configurações de Gestos (Android 11 ou mais novo).
@@ -156,6 +165,7 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 - **Descrever com IA:** atribua os quatro comandos a gestos em **Comandos** > **Scripts**. O script pede as permissões **Java** e **Tela**, porque tira uma foto da tela e a envia ao outro app. A imagem é guardada na pasta temporária do SandFly e sai do celular só para o app que você escolheu. Telas protegidas, como as de alguns bancos, saem pretas. É preciso ter o Be My Eyes ou o Seeing AI instalado. O script 1.2 funciona no SandFly de antes e de depois de dezembro de 2026, quando o Aaron Hewitt renomeou os pacotes do SandFly: sem esta versão, quem atualizou o SandFly recebe "ClassNotFoundException".
 - **AquaMail:** não pede a permissão Java. Foi feito e testado com o AquaMail em português do Brasil; os textos em inglês dos menus são palpites. Para o controle de leitura ir para Ações ao abrir um e-mail, o script usa o comando do próprio SandFly que seleciona esse controle (dá para desligar na opção **Selecionar o controle de leitura Ações quando uma mensagem abre**). Excluir pode pedir confirmação no app; ela fica por sua conta.
 - **Soft Braille Keyboard:** o script vale para todos os apps e pede as permissões **Eventos** e **Sistema**, reservadas a scripts de confiança, porque precisa saber quando o teclado aparece e some e rodar o comando do SandFly. O SandFly não deixa um script ler se a exploração por toque está ligada, então o script parte do princípio de que ela está ligada quando o teclado aparece. Se ela ficar desligada por engano, use o comando **Ligar ou desligar a exploração por toque** do SandFly com uma tecla ou com o botão de volume.
+- **Traduzir texto do campo:** o script pede as permissões **Rede** e **Diálogos**, reservadas a scripts de confiança, porque o texto vai à internet, ao serviço que você escolher, e a lista de idiomas é um diálogo. A chave de API fica nas configurações do script, em texto visível, por isso não exporte nem compartilhe essas configurações. Com o teclado braille na tela, o SandFly só toca um som nos comandos atribuídos em Comandos: feche o teclado antes de traduzir.
 - **Conversão para MP3:** o Android não tem codificador de MP3, então a gravação é em M4A (AAC). Para MP3, converta no computador.
 
 ## Novidades por versão
@@ -173,6 +183,7 @@ O que mudou em cada versão fica aqui, e não na descrição dos scripts.
 - **AquaMail:** 1.2.0 Responder como nova e controle de leitura Ações ao abrir o e-mail. 1.1.0 a caixa de selecionar deixa de ser um item separado, o e-mail aberto ganha menu Ações e o menu passa a responder mais rápido. 1.0.0 primeira versão.
 - **Gravar e compartilhar:** 1.3 vibra direto pelo Android e só fala "Gravando em estéreo" se a opção estiver ligada. 1.2 avisa quando falta a permissão do microfone. 1.0 primeira versão.
 - **Descrever com IA:** 1.2 funciona no SandFly de pacotes renomeados (dezembro de 2026) e no antigo. 1.1 funciona com o item em foco e com a tela inteira, no Be My Eyes e no Seeing AI. 1.0 primeira versão.
+- **Traduzir texto do campo:** 1.1.0 primeira versão publicada: Gemini ou Google Cloud Translation com a sua chave, só a seleção se houver, lista de idiomas, desfazer, e o modelo do Gemini em uma lista que se atualiza.
 - **Soft Braille Keyboard:** 1.0.1 a exploração por toque deixava de ligar de vez em quando ao fechar o teclado (o comando rodava duas vezes seguidas e o segundo desfazia o primeiro); agora uma checagem não começa enquanto outra espera, o script confere pela fala do SandFly se a exploração ficou como devia e liga de novo se não ficou. 1.0.0 primeira versão: a exploração por toque desliga enquanto o teclado está na tela e liga quando ele some.
 
 ## Créditos e licença
@@ -180,7 +191,7 @@ O que mudou em cada versão fica aqui, e não na descrição dos scripts.
 - **WhatsApp mensagens (MHS)** é uma versão modificada do script *WhatsApp messages*, de Aaron Hewitt, publicado em [aaron-gh/sandfly-scripts](https://github.com/aaron-gh/sandfly-scripts) sob a licença Apache 2.0. As modificações são de Michel Henrique: ações do WhatsApp no menu Ações, suporte ao WhatsApp em português do Brasil, gestos de avançar e voltar mensagem de voz, foco no Enviar ao gravar, dois toques que abrem documento e tocam mensagem de voz, e tradução. Como o arquivo foi modificado, ele não leva mais a assinatura do SandFly, e o diálogo de instalação não mostra "Assinado pelo SandFly".
 - **YouTube (MHS)** é uma versão adaptada do script *YouTube video actions*, de Aaron Hewitt, publicado em [aaron-gh/sandfly-scripts](https://github.com/aaron-gh/sandfly-scripts) sob a licença Apache 2.0. O código do original não foi mudado. As adaptações são de Michel Henrique: português do Brasil, um id próprio e as regras da página do vídeo. Como o arquivo foi modificado, ele não leva mais a assinatura do SandFly. YouTube é marca dos respectivos donos; este script não tem relação com ele.
 - **Google Mensagens (MHS)** é uma versão adaptada do script *Google Messages conversation actions*, de Surendra, sob a licença Apache 2.0. As adaptações são de Michel Henrique: português do Brasil, os menus do Google Mensagens em português e Selecionar mensagem no menu Ações das mensagens de uma conversa. Google Mensagens é marca dos respectivos donos; este script não tem relação com ele.
-- **Viva-voz do WhatsApp (MHS)**, **Instagram (MHS)**, **Facebook (MHS)**, **Zello (MHS)** e **Cliques automáticos (MHS)** são da MHS Softwares. WhatsApp, Instagram, Facebook e Zello são marcas dos respectivos donos; estes scripts não têm relação com eles e só ajudam o leitor de telas a usar os apps instalados.
+- **Viva-voz do WhatsApp (MHS)**, **Instagram (MHS)**, **Facebook (MHS)**, **Zello (MHS)**, **Cliques automáticos (MHS)** e **Traduzir texto do campo (MHS)** são da MHS Softwares. WhatsApp, Instagram, Facebook e Zello são marcas dos respectivos donos; estes scripts não têm relação com eles e só ajudam o leitor de telas a usar os apps instalados.
 - **Gravar e compartilhar (MHS)** é da MHS Softwares, a partir de um plugin para o leitor de telas JieShuo.
 - **Descrever com IA (MHS)** é da MHS Softwares, a partir de plugins para o leitor de telas JieShuo. Be My Eyes e Seeing AI são marcas dos respectivos donos; este script não tem relação com eles e só envia a imagem aos apps instalados.
 - **AquaMail (MHS)** é da MHS Softwares. AquaMail é marca dos respectivos donos; este script não tem relação com eles e só ajuda o leitor de telas a usar o app instalado.
