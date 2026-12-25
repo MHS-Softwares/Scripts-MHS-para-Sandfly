@@ -31,6 +31,7 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 | `descrever-com-ia-mhs.zip` | Todos os apps | Comandos que mandam o item em foco, ou a tela inteira, ao Be My Eyes ou ao Seeing AI, que descrevem a imagem. |
 | `sbk-sem-exploracao-mhs.zip` | Soft Braille Keyboard | Desliga a exploração por toque enquanto o teclado braille está na tela, para ele receber os toques, e liga de novo quando ele some, sem o teclado precisar de serviço de acessibilidade. |
 | `traduzir-texto-mhs.zip` | Todos os apps | Traduz o texto do campo de edição em que você está escrevendo, ou só a parte selecionada, com o Gemini ou o Google Cloud Translation e a sua própria chave de API, separado da tradução do SandFly. |
+| `recentes-mhs.zip` | Apps recentes (celulares Motorola) | Deslizar para a esquerda e para a direita passa por todos os apps recentes, e não só pelos que estão na tela. |
 
 ## O que cada script faz
 
@@ -153,6 +154,11 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 - Atribua os comandos a gestos em **Comandos** > **Scripts**. Não funciona em campos de senha nem com mais de 5.000 caracteres (selecione um trecho).
 - Nas configurações: **Serviço de tradução**, **Chave de API do Gemini**, **Modelo do Gemini** (uma lista; o comando **Atualizar a lista de modelos do Gemini** busca os modelos da sua conta) e **Chave de API do Google Cloud Translation**. Se o Google recusar o modelo escolhido e indicar outro, o script tenta o indicado e passa a usá-lo.
 
+### Recentes (MHS), para os apps recentes dos celulares Motorola
+
+- O celular só entrega ao leitor de telas os apps que aparecem na tela. Quando não há para qual ir, o script anda a lista em um app e põe o foco no que aparece.
+- Deslizar para a esquerda vai para os apps mais antigos e para a direita, para os mais novos. Em qualquer outro item, os gestos fazem o que sempre fazem.
+
 ## Observações
 
 - **WhatsApp, gestos de dois dedos:** para o SandFly entregar o deslize de dois dedos ao script, ligue **Tratar no SandFly os deslizes com dois dedos** nas configurações de Gestos (Android 11 ou mais novo).
@@ -165,6 +171,7 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 - **Instagram:** a partir da 2.7.0 o script também pede as permissões **Java**, **Rede**, **Área de transferência** e **Sistema**, para a descrição das fotos dos stories com o Gemini (a foto sai do celular e vai ao Google; a opção vem desligada). Para os dois dedos para cima e para baixo trocarem de reel, ligue **Tratar no SandFly os deslizes com dois dedos** nas configurações de Gestos (Android 11 ou mais novo). Os comandos de reels e stories não têm gesto até você atribuir um em **Comandos** > **Scripts**, menos os da bandeja de stories, que vêm com o deslize de um dedo para baixo e para cima; se o SandFly não os ligar sozinho por já usar esses gestos, atribua-os nos dois comandos da bandeja. Foi feito com o Instagram em português do Brasil; os textos em inglês são palpites.
 - **YouTube:** o script tem um id próprio e não substitui o *YouTube video actions* original: se os dois estiverem instalados, as regras se repetem. Desative ou remova o original ao instalar este. Funciona com o YouTube e com o YouTube Morphe, em português do Brasil. O script não copia o endereço dos links da descrição, porque o YouTube não entrega o endereço inteiro ao leitor de telas.
 - **Zello:** o gesto de segurar vale para o botão que estiver em foco; o alerta enviado assim é de verdade. Se um perfil de gestos do SandFly já usar o gesto, ele passa na frente do script: troque o gesto na página do script. Foi feito com o Zello em português do Brasil.
+- **Recentes:** foi feito para o lançador da Motorola (`com.motorola.launcher3`) e não roda em outros celulares.
 - **Cliques automáticos:** só roda quando você usa um dos comandos; atribua os que for usar a gestos em **Comandos** > **Scripts**.
 - **Gravar e compartilhar:** o SandFly precisa da permissão de **Microfone** do Android (Configurações do Android > Apps > SandFly > Permissões). O script pede a permissão **Java**, reservada a scripts de confiança, porque usa o gravador e o compartilhamento do Android. Depois de instalar, atribua o comando **Gravar áudio e compartilhar** a um gesto em **Comandos** > **Scripts**.
 - **Descrever com IA:** atribua os quatro comandos a gestos em **Comandos** > **Scripts**. O script pede as permissões **Java** e **Tela**, porque tira uma foto da tela e a envia ao outro app. A imagem é guardada na pasta temporária do SandFly e sai do celular só para o app que você escolheu. Telas protegidas, como as de alguns bancos, saem pretas. É preciso ter o Be My Eyes ou o Seeing AI instalado. O script 1.2 funciona no SandFly de antes e de depois de dezembro de 2026, quando o Aaron Hewitt renomeou os pacotes do SandFly: sem esta versão, quem atualizou o SandFly recebe "ClassNotFoundException".
@@ -188,6 +195,7 @@ O que mudou em cada versão fica aqui, e não na descrição dos scripts.
 - **AquaMail:** 1.2.0 Responder como nova e controle de leitura Ações ao abrir o e-mail. 1.1.0 a caixa de selecionar deixa de ser um item separado, o e-mail aberto ganha menu Ações e o menu passa a responder mais rápido. 1.0.0 primeira versão.
 - **Gravar e compartilhar:** 1.3 vibra direto pelo Android e só fala "Gravando em estéreo" se a opção estiver ligada. 1.2 avisa quando falta a permissão do microfone. 1.0 primeira versão.
 - **Descrever com IA:** 1.2 funciona no SandFly de pacotes renomeados (dezembro de 2026) e no antigo. 1.1 funciona com o item em foco e com a tela inteira, no Be My Eyes e no Seeing AI. 1.0 primeira versão.
+- **Recentes:** 1.1.0 primeira versão publicada: todos os apps recentes ao alcance dos gestos, com a lista andando rápido.
 - **Traduzir texto do campo:** 1.1.0 primeira versão publicada: Gemini ou Google Cloud Translation com a sua chave, só a seleção se houver, lista de idiomas, desfazer, e o modelo do Gemini em uma lista que se atualiza.
 - **Soft Braille Keyboard:** 1.0.1 a exploração por toque deixava de ligar de vez em quando ao fechar o teclado (o comando rodava duas vezes seguidas e o segundo desfazia o primeiro); agora uma checagem não começa enquanto outra espera, o script confere pela fala do SandFly se a exploração ficou como devia e liga de novo se não ficou. 1.0.0 primeira versão: a exploração por toque desliga enquanto o teclado está na tela e liga quando ele some.
 
