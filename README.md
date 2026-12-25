@@ -32,6 +32,7 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 | `sbk-sem-exploracao-mhs.zip` | Soft Braille Keyboard | Desliga a exploração por toque enquanto o teclado braille está na tela, para ele receber os toques, e liga de novo quando ele some, sem o teclado precisar de serviço de acessibilidade. |
 | `traduzir-texto-mhs.zip` | Todos os apps | Traduz o texto do campo de edição em que você está escrevendo, ou só a parte selecionada, com o Gemini ou o Google Cloud Translation e a sua própria chave de API, separado da tradução do SandFly. |
 | `recentes-mhs.zip` | Apps recentes (celulares Motorola) | Deslizar para a esquerda e para a direita passa por todos os apps recentes, e não só pelos que estão na tela. |
+| `notificacoes-mhs.zip` | Notificações (celulares Motorola) | Deslizar passa de uma notificação para outra sem a lista travar; os botões delas e os de limpar e de histórico ficam no menu Ações, com comandos para atribuir a gestos. |
 
 ## O que cada script faz
 
@@ -159,6 +160,13 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 - O celular só entrega ao leitor de telas os apps que aparecem na tela. Quando não há para qual ir, o script anda a lista em um app e põe o foco no que aparece.
 - Deslizar para a esquerda vai para os apps mais antigos e para a direita, para os mais novos. Em qualquer outro item, os gestos fazem o que sempre fazem.
 
+### Notificações (MHS), para as notificações dos celulares Motorola
+
+- Deslizar para a esquerda e para a direita passa de uma notificação para outra, e a lista rola sem esperar.
+- Os botões de cada notificação, como o de abrir ou o de responder, ficam no menu Ações dela, junto com limpar todas, limpar as silenciosas, histórico e configurações.
+- **Limpar todas as notificações** vem no gesto de deslizar para a direita e para cima. Os outros três comandos não têm gesto até você atribuir um em **Comandos** > **Scripts**.
+- Os atalhos rápidos (Wi-Fi, Bluetooth e os demais) continuam como sempre.
+
 ## Observações
 
 - **WhatsApp, gestos de dois dedos:** para o SandFly entregar o deslize de dois dedos ao script, ligue **Tratar no SandFly os deslizes com dois dedos** nas configurações de Gestos (Android 11 ou mais novo).
@@ -172,6 +180,7 @@ Também dá para baixar o arquivo `.zip` daqui e usar **Scripts** > **Importar s
 - **YouTube:** o script tem um id próprio e não substitui o *YouTube video actions* original: se os dois estiverem instalados, as regras se repetem. Desative ou remova o original ao instalar este. Funciona com o YouTube e com o YouTube Morphe, em português do Brasil. O script não copia o endereço dos links da descrição, porque o YouTube não entrega o endereço inteiro ao leitor de telas.
 - **Zello:** o gesto de segurar vale para o botão que estiver em foco; o alerta enviado assim é de verdade. Se um perfil de gestos do SandFly já usar o gesto, ele passa na frente do script: troque o gesto na página do script. Foi feito com o Zello em português do Brasil.
 - **Recentes:** foi feito para o lançador da Motorola (`com.motorola.launcher3`) e não roda em outros celulares.
+- **Notificações:** foi feito e testado num celular Motorola, com o Android em português do Brasil. Limpar as notificações não pode ser desfeito.
 - **Cliques automáticos:** só roda quando você usa um dos comandos; atribua os que for usar a gestos em **Comandos** > **Scripts**.
 - **Gravar e compartilhar:** o SandFly precisa da permissão de **Microfone** do Android (Configurações do Android > Apps > SandFly > Permissões). O script pede a permissão **Java**, reservada a scripts de confiança, porque usa o gravador e o compartilhamento do Android. Depois de instalar, atribua o comando **Gravar áudio e compartilhar** a um gesto em **Comandos** > **Scripts**.
 - **Descrever com IA:** atribua os quatro comandos a gestos em **Comandos** > **Scripts**. O script pede as permissões **Java** e **Tela**, porque tira uma foto da tela e a envia ao outro app. A imagem é guardada na pasta temporária do SandFly e sai do celular só para o app que você escolheu. Telas protegidas, como as de alguns bancos, saem pretas. É preciso ter o Be My Eyes ou o Seeing AI instalado. O script 1.2 funciona no SandFly de antes e de depois de dezembro de 2026, quando o Aaron Hewitt renomeou os pacotes do SandFly: sem esta versão, quem atualizou o SandFly recebe "ClassNotFoundException".
@@ -196,6 +205,7 @@ O que mudou em cada versão fica aqui, e não na descrição dos scripts.
 - **Gravar e compartilhar:** 1.3 vibra direto pelo Android e só fala "Gravando em estéreo" se a opção estiver ligada. 1.2 avisa quando falta a permissão do microfone. 1.0 primeira versão.
 - **Descrever com IA:** 1.2 funciona no SandFly de pacotes renomeados (dezembro de 2026) e no antigo. 1.1 funciona com o item em foco e com a tela inteira, no Be My Eyes e no Seeing AI. 1.0 primeira versão.
 - **Recentes:** 1.1.0 primeira versão publicada: todos os apps recentes ao alcance dos gestos, com a lista andando rápido.
+- **Notificações:** 1.0.0 primeira versão publicada: notificações uma a uma, botões no menu Ações e comandos para limpar e ver o histórico.
 - **Traduzir texto do campo:** 1.1.0 primeira versão publicada: Gemini ou Google Cloud Translation com a sua chave, só a seleção se houver, lista de idiomas, desfazer, e o modelo do Gemini em uma lista que se atualiza.
 - **Soft Braille Keyboard:** 1.0.1 a exploração por toque deixava de ligar de vez em quando ao fechar o teclado (o comando rodava duas vezes seguidas e o segundo desfazia o primeiro); agora uma checagem não começa enquanto outra espera, o script confere pela fala do SandFly se a exploração ficou como devia e liga de novo se não ficou. 1.0.0 primeira versão: a exploração por toque desliga enquanto o teclado está na tela e liga quando ele some.
 
